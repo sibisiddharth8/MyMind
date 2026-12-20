@@ -1,12 +1,28 @@
-// This is the small, inline spinner for buttons.
-// It uses `currentColor` to automatically match the button's text color (e.g., white).
+// Compact, smooth inline spinner for buttons.
+// Inherits `currentColor` to automatically match the button's text color.
 export default function Spinner({ className = '' }: { className?: string }) {
   return (
-    <div 
-      className={`w-5 h-5 border-2 border-dashed border-current border-t-transparent rounded-full animate-spin ${className}`} 
+    <svg
+      viewBox="0 0 24 24"
+      className={`h-5 w-5 animate-spin ${className}`}
+      fill="none"
       role="status"
+      aria-label="Loading"
     >
-      <span className="sr-only">Loading...</span>
-    </div>
+      <circle
+        cx="12"
+        cy="12"
+        r="9"
+        stroke="currentColor"
+        strokeOpacity="0.25"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M21 12a9 9 0 0 0-9-9"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
