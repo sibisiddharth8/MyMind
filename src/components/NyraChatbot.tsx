@@ -39,6 +39,7 @@ const NyraChatbot = () => {
     const [apiLoading, setApiLoading] = useState(false); // For Nyra's AI
     const [isTranscribing, setIsTranscribing] = useState(false);
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
     const navigate = useNavigate();
 
     const [isVoiceMode, setIsVoiceMode] = useState(false);
@@ -58,6 +59,12 @@ const NyraChatbot = () => {
     useEffect(() => {
         localStorage.setItem('nyraFullScreen', String(isFullScreen));
     }, [isFullScreen]);
+
+    useEffect(() => {
+        if (isOpen && !isVoiceMode) {
+            inputRef.current?.focus();
+        }
+    }, [isOpen, isVoiceMode]);
 
     // --- Core Logic ---
     const handleSend = async (messageText: string, isFromVoice: boolean) => {
@@ -118,8 +125,10 @@ const NyraChatbot = () => {
     // --- Event Handlers ---
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+        if (apiLoading || isSpeaking || !inputValue.trim()) return;
         handleSend(inputValue, false); // false = not from voice
         setInputValue('');
+        inputRef.current?.focus();
     };
 
     // Process a recorded audio blob (shared between manual and auto-stop)
@@ -410,17 +419,17 @@ const NyraChatbot = () => {
                                     exit={{ opacity: 0, y: 10 }}
                                 >
                                     <input
+                                        ref={inputRef}
                                         type="text"
                                         value={inputValue}
                                         onChange={(e) => setInputValue(e.target.value)}
                                         placeholder="Ask me a question..."
                                         className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-                                        disabled={apiLoading}
                                     />
                                     <button
                                         type="submit"
-                                        className="cursor-pointer bg-blue-600 text-white p-3 rounded-lg disabled:bg-slate-400 hover:bg-blue-700 transition-colors"
-                                        disabled={apiLoading || !inputValue.trim()}
+                                        className="cursor-pointer bg-blue-600 text-white p-3 rounded-lg disabled:bg-slate-400 disabled:cursor-not-allowed disabled:hover:bg-slate-400 hover:bg-blue-700 transition-colors"
+                                        disabled={apiLoading || isSpeaking || !inputValue.trim()}
                                         aria-label="Send Message"
                                     >
                                         <FiSend />
