@@ -116,13 +116,15 @@ export default function CommentItem({ comment, user, onDelete, onReply, depth = 
         }
     };
 
+    const staffAuthor = comment.staff || comment.admin;
+
     return (
         <div className={`group flex gap-3 md:gap-4 ${depth > 0 ? 'mt-4' : 'mt-6'}`}>
             
             {/* 1. Left: Avatar */}
             <div className="flex-shrink-0">
-                <div className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center text-sm font-bold shadow-sm ${comment.admin ? 'text-white' : 'bg-slate-200 text-slate-600'}`}>
-                    {comment.admin ? (
+                <div className={`w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center text-sm font-bold shadow-sm ${staffAuthor ? 'text-white' : 'bg-slate-200 text-slate-600'}`}>
+                    {staffAuthor ? (
                          <img src={MyMind} alt="Author" className="p-0.5 border border-slate-200 bg-white w-full h-full rounded-full object-cover" />
                     ) : (
                         <UserAvatar 
@@ -147,8 +149,8 @@ export default function CommentItem({ comment, user, onDelete, onReply, depth = 
 
                 {/* Header: Name & Date */}
                 <div className="flex items-center gap-2 mb-1">
-                    <span className={`text-xs md:text-sm font-semibold ${comment.admin ? 'text-blue-600 bg-blue-50 px-1.5 rounded' : 'text-slate-900'}`}>
-                        {comment.admin ? 'Author' : comment.publicUser?.name || 'Anonymous'}
+                    <span className={`text-xs md:text-sm font-semibold ${staffAuthor ? 'text-blue-600 bg-blue-50 px-1.5 rounded' : 'text-slate-900'}`}>
+                        {staffAuthor ? 'Author' : comment.publicUser?.name || 'Anonymous'}
                     </span>
                     <span className="text-[11px] md:text-xs text-slate-500">
                         {new Date(comment.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
