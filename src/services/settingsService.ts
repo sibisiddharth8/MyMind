@@ -1,19 +1,20 @@
 import apiClient from './apiClient';
 
 interface SettingsData {
-    maintenance: boolean;
-    maintenanceMessage?: string;
-    maintenanceEndTime?: string;
-    createdAt: string;
-    updatedAt: string;
+  maintenance: boolean;
+  maintenanceMessage?: string;
+  maintenanceEndTime?: string | null;
+  appName?: string;
+  ownerName?: string;
 }
 
 interface ApiResponse {
-    message: string;
-    data: SettingsData;
+  success?: boolean;
+  message?: string;
+  data: SettingsData;
 }
 
 export const getSettingsData = async (): Promise<ApiResponse> => {
-    const { data } = await apiClient.get('/settings');
-    return data;
-}
+  const { data } = await apiClient.get('/config/public');
+  return data;
+};
